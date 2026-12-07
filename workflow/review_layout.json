@@ -1,0 +1,140 @@
+{
+  "lifecycle": {
+    "slug": "engineering-lifecycle",
+    "subtitle": "CONOPS → requirements → realization → V&V → handoff or hold",
+    "height": 1055,
+    "lanes": ["Requester / customer", "Engineering team + harness", "Independent review"],
+    "nodes": {
+      "start": [0, 102], "frameNeed": [0, 172], "baselineMerge": [1, 172],
+      "baseline": [1, 244], "derive": [1, 316], "ready": [1, 389], "clarify": [0, 389],
+      "plan": [1, 478], "architecture": [1, 548], "produce": [1, 618],
+      "check": [2, 618], "review": [2, 694], "releaseGate": [2, 770], "hold": [2, 853],
+      "handoff": [1, 770], "closeout": [1, 853], "endMerge": [1, 935], "done": [1, 1007]
+    },
+    "links": {
+      "ready>plan": {"label": ["Yes", 498, 446]},
+      "ready>clarify": {"label": ["No · resolve gaps", 367, 375]},
+      "clarify>baselineMerge": {"ports": "NN", "via": [[171, 271], [319, 271], [319, 124], [475, 124]]},
+      "releaseGate>handoff": {"label": ["Yes · release", 661, 755]},
+      "releaseGate>hold": {"label": ["No · hold", 825, 822]},
+      "hold>endMerge": {"via": [[779, 935]], "ports": "SR"}
+    },
+    "sections": {"check": "verificationView"},
+    "data": {
+      "frameNeed": "Task brief, intended use, users, outputs and hard constraints.",
+      "baseline": "Source revisions, assumptions log, open inputs, unit system.",
+      "derive": "Requirements with IDs, rationale and measurable acceptance criteria.",
+      "plan": "Requirement-to-check map, evidence paths and manual review flags.",
+      "architecture": "Operational behavior, responsible roles and deliverable interfaces.",
+      "produce": "Versioned files and an implementation record.",
+      "check": "Verification verdicts, evidence, changes and unresolved items.",
+      "review": "Validation against intended use and authorization record.",
+      "handoff": "Final files, traceable evidence and remaining limitations."
+    }
+  },
+  "verificationView": {
+    "slug": "verification-disposition",
+    "subtitle": "Independent checks · one bounded repair · no release on missing evidence",
+    "height": 862,
+    "lanes": ["Implementation", "Verification / harness", "Independent reviewer"],
+    "nodes": {
+      "start": [1, 102], "checkPlan": [1, 171], "runMerge": [1, 243], "run": [1, 310],
+      "pass": [1, 382], "retry": [1, 483], "repair": [0, 483],
+      "assess": [2, 382], "judgment": [2, 483], "issueMerge": [1, 573],
+      "escalate": [1, 657], "evidence": [2, 573], "verifyEnd": [1, 742], "done": [1, 815]
+    },
+    "links": {
+      "pass>assess": {"label": ["Pass", 574, 368]},
+      "pass>retry": {"label": ["Fail / inconclusive", 550, 447]},
+      "retry>repair": {"label": ["Yes", 367, 468]},
+      "retry>issueMerge": {"label": ["No", 500, 550]},
+      "repair>runMerge": {"via": [[171, 243]], "ports": "NL"},
+      "judgment>evidence": {"label": ["Yes", 805, 540]},
+      "judgment>issueMerge": {"via": [[660, 483], [660, 573]], "ports": "LR", "label": ["No", 634, 547]},
+      "evidence>verifyEnd": {"via": [[779, 742]], "ports": "SR"}
+    },
+    "sections": {},
+    "data": {
+      "checkPlan": "List requirement ID, check method, pass condition, reviewer and evidence path.",
+      "run": "Open deliverables; independently recheck units, quantities and totals.",
+      "repair": "One repair only when time remains and failure is correctable; record change.",
+      "assess": "Review any expert-only checks and evidence provenance.",
+      "escalate": "Log failed, missing or inconclusive hard evidence; block release.",
+      "evidence": "Record observed results and recommend release only if hard evidence is complete."
+    }
+  },
+  "uafView": {
+    "slug": "uaf-architecture-workflow",
+    "subtitle": "10 review steps · tailor and iterate as needed",
+    "height": 754,
+    "lanes": [
+      "Frame the effort",
+      "Model the architecture",
+      "Plan and review delivery"
+    ],
+    "nodes": {
+      "start": [
+        0,
+        108
+      ],
+      "scope": [
+        0,
+        170
+      ],
+      "drivers": [
+        0,
+        236
+      ],
+      "capabilityPlan": [
+        0,
+        302
+      ],
+      "ops": [
+        1,
+        302
+      ],
+      "serviceModel": [
+        1,
+        368
+      ],
+      "resources": [
+        1,
+        434
+      ],
+      "people": [
+        2,
+        434
+      ],
+      "resilience": [
+        2,
+        500
+      ],
+      "portfolio": [
+        2,
+        566
+      ],
+      "instances": [
+        2,
+        632
+      ],
+      "done": [
+        2,
+        700
+      ]
+    },
+    "links": {},
+    "sections": {},
+    "data": {
+      "scope": "Agree decision, boundary, baseline and review criteria before choosing views.",
+      "drivers": "Record stakeholder concerns, constraints, assumptions and external drivers.",
+      "capabilityPlan": "Define outcome, measures of success and capability gaps.",
+      "ops": "Describe roles, scenarios, behavior and exchanges without committing to tools.",
+      "serviceModel": "Specify contracts, interfaces and expected evidence without prescribing implementation.",
+      "resources": "Allocate behavior to the model, harness and checkers; baseline their configurations.",
+      "people": "Assign who builds, independently verifies, and accepts; keep open judgment calls visible.",
+      "resilience": "Record failure modes, review gates and evidence that blocks release if missing.",
+      "portfolio": "Prioritize capability increments and set baseline, pilot and handoff milestones.",
+      "instances": "Identify actual configurations and evidence; compare observed results against the planned baseline."
+    }
+  }
+}

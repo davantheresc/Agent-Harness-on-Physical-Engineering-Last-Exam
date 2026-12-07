@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_lifecycle" targetNamespace="urn:ple:engineering-workflow">
+  <bpmn:process id="Process_lifecycle" name="Engineering lifecycle" isExecutable="false">
+    <bpmn:laneSet id="Lanes">
+      <bpmn:lane id="Lane_0" name="Requester / customer">
+        <bpmn:flowNodeRef>Node_start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_frameNeed</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_clarify</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_1" name="Engineering team + harness">
+        <bpmn:flowNodeRef>Node_done</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_baselineMerge</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_baseline</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_derive</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_ready</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_plan</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_architecture</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_produce</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_handoff</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_closeout</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_endMerge</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_2" name="Independent review">
+        <bpmn:flowNodeRef>Node_check</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_review</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_releaseGate</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Node_hold</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Node_start" name="Start">
+      <bpmn:outgoing>Flow_5</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:endEvent id="Node_done" name="End">
+      <bpmn:incoming>Flow_19</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="Node_frameNeed" name="Frame CONOPS and customer needs">
+      <bpmn:documentation>Task brief, intended use, users, outputs and hard constraints.</bpmn:documentation>
+      <bpmn:incoming>Flow_5</bpmn:incoming>
+      <bpmn:outgoing>Flow_6</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Node_baselineMerge" name="Start or revisit baseline" gatewayDirection="Converging">
+      <bpmn:incoming>Flow_6</bpmn:incoming>
+      <bpmn:incoming>Flow_10</bpmn:incoming>
+      <bpmn:outgoing>Flow_7</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Node_baseline" name="Baseline inputs and assumptions">
+      <bpmn:documentation>Source revisions, assumptions log, open inputs, unit system.</bpmn:documentation>
+      <bpmn:incoming>Flow_7</bpmn:incoming>
+      <bpmn:outgoing>Flow_8</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Node_derive" name="Derive measurable requirements">
+      <bpmn:documentation>Requirements with IDs, rationale and measurable acceptance criteria.</bpmn:documentation>
+      <bpmn:incoming>Flow_8</bpmn:incoming>
+      <bpmn:outgoing>Flow_9</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Node_ready" name="Ready to build?" gatewayDirection="Diverging" default="Flow_2">
+      <bpmn:incoming>Flow_9</bpmn:incoming>
+      <bpmn:outgoing>Flow_1</bpmn:outgoing>
+      <bpmn:outgoing>Flow_2</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Node_clarify" name="Resolve gaps with requester">
+      <bpmn:incoming>Flow_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_10</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Node_plan" name="Map requirements to pass conditions">
+      <bpmn:documentation>Requirement-to-check map, evidence paths and manual review flags.</bpmn:documentation>
+      <bpmn:incoming>Flow_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_11</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Node_architecture" name="Define behavior, interfaces and ownership">
+      <bpmn:documentation>Operational behavior, responsible roles and deliverable interfaces.</bpmn:documentation>
+      <bpmn:incoming>Flow_11</bpmn:incoming>
+      <bpmn:outgoing>Flow_12</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Node_produce" name="Build, integrate and version deliverables">
+      <bpmn:documentation>Versioned files and an implementation record.</bpmn:documentation>
+      <bpmn:incoming>Flow_12</bpmn:incoming>
+      <bpmn:outgoing>Flow_13</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:subProcess id="Node_check" name="Verify and package evidence">
+      <bpmn:documentation>Verification verdicts, evidence, changes and unresolved items. See the companion verification-disposition BPMN view for detail.</bpmn:documentation>
+      <bpmn:incoming>Flow_13</bpmn:incoming>
+      <bpmn:outgoing>Flow_14</bpmn:outgoing>
+    </bpmn:subProcess>
+    <bpmn:task id="Node_review" name="Validate intended use and review exceptions">
+      <bpmn:documentation>Validation against intended use and authorization record.</bpmn:documentation>
+      <bpmn:incoming>Flow_14</bpmn:incoming>
+      <bpmn:outgoing>Flow_15</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Node_releaseGate" name="Approved for handoff?" gatewayDirection="Diverging" default="Flow_4">
+      <bpmn:incoming>Flow_15</bpmn:incoming>
+      <bpmn:outgoing>Flow_3</bpmn:outgoing>
+      <bpmn:outgoing>Flow_4</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Node_hold" name="Hold release and log open items">
+      <bpmn:incoming>Flow_4</bpmn:incoming>
+      <bpmn:outgoing>Flow_18</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Node_handoff" name="Deliver files, evidence and limitations">
+      <bpmn:documentation>Final files, traceable evidence and remaining limitations.</bpmn:documentation>
+      <bpmn:incoming>Flow_3</bpmn:incoming>
+      <bpmn:outgoing>Flow_16</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Node_closeout" name="Archive baseline and lessons">
+      <bpmn:incoming>Flow_16</bpmn:incoming>
+      <bpmn:outgoing>Flow_17</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Node_endMerge" name="Close review" gatewayDirection="Converging">
+      <bpmn:incoming>Flow_17</bpmn:incoming>
+      <bpmn:incoming>Flow_18</bpmn:incoming>
+      <bpmn:outgoing>Flow_19</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Node_ready" targetRef="Node_plan" name="Yes">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">inputsReady</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Node_ready" targetRef="Node_clarify" name="No · resolve gaps" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Node_releaseGate" targetRef="Node_handoff" name="Yes · release">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">releaseAccepted</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Node_releaseGate" targetRef="Node_hold" name="No · hold" />
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="Node_start" targetRef="Node_frameNeed" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Node_frameNeed" targetRef="Node_baselineMerge" />
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="Node_baselineMerge" targetRef="Node_baseline" />
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="Node_baseline" targetRef="Node_derive" />
+    <bpmn:sequenceFlow id="Flow_9" sourceRef="Node_derive" targetRef="Node_ready" />
+    <bpmn:sequenceFlow id="Flow_10" sourceRef="Node_clarify" targetRef="Node_baselineMerge" />
+    <bpmn:sequenceFlow id="Flow_11" sourceRef="Node_plan" targetRef="Node_architecture" />
+    <bpmn:sequenceFlow id="Flow_12" sourceRef="Node_architecture" targetRef="Node_produce" />
+    <bpmn:sequenceFlow id="Flow_13" sourceRef="Node_produce" targetRef="Node_check" />
+    <bpmn:sequenceFlow id="Flow_14" sourceRef="Node_check" targetRef="Node_review" />
+    <bpmn:sequenceFlow id="Flow_15" sourceRef="Node_review" targetRef="Node_releaseGate" />
+    <bpmn:sequenceFlow id="Flow_16" sourceRef="Node_handoff" targetRef="Node_closeout" />
+    <bpmn:sequenceFlow id="Flow_17" sourceRef="Node_closeout" targetRef="Node_endMerge" />
+    <bpmn:sequenceFlow id="Flow_18" sourceRef="Node_hold" targetRef="Node_endMerge" />
+    <bpmn:sequenceFlow id="Flow_19" sourceRef="Node_endMerge" targetRef="Node_done" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_lifecycle">
+    <bpmndi:BPMNPlane id="Plane_lifecycle" bpmnElement="Process_lifecycle">
+      <bpmndi:BPMNShape id="DI_Lane_0" bpmnElement="Lane_0" isHorizontal="false">
+        <dc:Bounds x="19" y="57" width="304" height="984" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_1" bpmnElement="Lane_1" isHorizontal="false">
+        <dc:Bounds x="323" y="57" width="304" height="984" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Lane_2" bpmnElement="Lane_2" isHorizontal="false">
+        <dc:Bounds x="627" y="57" width="304" height="984" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_start" bpmnElement="Node_start">
+        <dc:Bounds x="156.0" y="87.0" width="30" height="30" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="96" y="120.0" width="150" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_done" bpmnElement="Node_done">
+        <dc:Bounds x="460.0" y="992.0" width="30" height="30" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="400" y="1025.0" width="150" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_frameNeed" bpmnElement="Node_frameNeed">
+        <dc:Bounds x="62.0" y="147.5" width="218" height="49" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_baselineMerge" bpmnElement="Node_baselineMerge" isMarkerVisible="true">
+        <dc:Bounds x="460.0" y="157.0" width="30" height="30" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="400" y="190.0" width="150" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_baseline" bpmnElement="Node_baseline">
+        <dc:Bounds x="366.0" y="219.5" width="218" height="49" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_derive" bpmnElement="Node_derive">
+        <dc:Bounds x="366.0" y="291.5" width="218" height="49" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_ready" bpmnElement="Node_ready" isMarkerVisible="true">
+        <dc:Bounds x="454.0" y="368.0" width="42" height="42" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="400" y="413.0" width="150" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_clarify" bpmnElement="Node_clarify">
+        <dc:Bounds x="62.0" y="364.5" width="218" height="49" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_plan" bpmnElement="Node_plan">
+        <dc:Bounds x="366.0" y="453.5" width="218" height="49" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_architecture" bpmnElement="Node_architecture">
+        <dc:Bounds x="366.0" y="523.5" width="218" height="49" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_produce" bpmnElement="Node_produce">
+        <dc:Bounds x="366.0" y="593.5" width="218" height="49" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_check" bpmnElement="Node_check" isExpanded="false">
+        <dc:Bounds x="670.0" y="593.5" width="218" height="49" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_review" bpmnElement="Node_review">
+        <dc:Bounds x="670.0" y="669.5" width="218" height="49" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_releaseGate" bpmnElement="Node_releaseGate" isMarkerVisible="true">
+        <dc:Bounds x="758.0" y="749.0" width="42" height="42" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="704" y="794.0" width="150" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_hold" bpmnElement="Node_hold">
+        <dc:Bounds x="670.0" y="828.5" width="218" height="49" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_handoff" bpmnElement="Node_handoff">
+        <dc:Bounds x="366.0" y="745.5" width="218" height="49" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_closeout" bpmnElement="Node_closeout">
+        <dc:Bounds x="366.0" y="828.5" width="218" height="49" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_Node_endMerge" bpmnElement="Node_endMerge" isMarkerVisible="true">
+        <dc:Bounds x="460.0" y="920.0" width="30" height="30" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="400" y="953.0" width="150" height="17" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="DI_Flow_1" bpmnElement="Flow_1">
+        <di:waypoint x="475" y="410.0" />
+        <di:waypoint x="475" y="453.5" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="480.5" y="432" width="35" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_2" bpmnElement="Flow_2">
+        <di:waypoint x="454.0" y="389" />
+        <di:waypoint x="280.0" y="389" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="302.5" y="361" width="129" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_3" bpmnElement="Flow_3">
+        <di:waypoint x="758.0" y="770" />
+        <di:waypoint x="584.0" y="770" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="610.5" y="741" width="101" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_4" bpmnElement="Flow_4">
+        <di:waypoint x="779" y="791.0" />
+        <di:waypoint x="779" y="828.5" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="788.5" y="808" width="73" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_5" bpmnElement="Flow_5">
+        <di:waypoint x="171" y="117.0" />
+        <di:waypoint x="171" y="147.5" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_6" bpmnElement="Flow_6">
+        <di:waypoint x="280.0" y="172" />
+        <di:waypoint x="460.0" y="172" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_7" bpmnElement="Flow_7">
+        <di:waypoint x="475" y="187.0" />
+        <di:waypoint x="475" y="219.5" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_8" bpmnElement="Flow_8">
+        <di:waypoint x="475" y="268.5" />
+        <di:waypoint x="475" y="291.5" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_9" bpmnElement="Flow_9">
+        <di:waypoint x="475" y="340.5" />
+        <di:waypoint x="475" y="368.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_10" bpmnElement="Flow_10">
+        <di:waypoint x="171" y="364.5" />
+        <di:waypoint x="171" y="271" />
+        <di:waypoint x="319" y="271" />
+        <di:waypoint x="319" y="124" />
+        <di:waypoint x="475" y="124" />
+        <di:waypoint x="475" y="157.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_11" bpmnElement="Flow_11">
+        <di:waypoint x="475" y="502.5" />
+        <di:waypoint x="475" y="523.5" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_12" bpmnElement="Flow_12">
+        <di:waypoint x="475" y="572.5" />
+        <di:waypoint x="475" y="593.5" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_13" bpmnElement="Flow_13">
+        <di:waypoint x="584.0" y="618" />
+        <di:waypoint x="670.0" y="618" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_14" bpmnElement="Flow_14">
+        <di:waypoint x="779" y="642.5" />
+        <di:waypoint x="779" y="669.5" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_15" bpmnElement="Flow_15">
+        <di:waypoint x="779" y="718.5" />
+        <di:waypoint x="779" y="749.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_16" bpmnElement="Flow_16">
+        <di:waypoint x="475" y="794.5" />
+        <di:waypoint x="475" y="828.5" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_17" bpmnElement="Flow_17">
+        <di:waypoint x="475" y="877.5" />
+        <di:waypoint x="475" y="920.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_18" bpmnElement="Flow_18">
+        <di:waypoint x="779" y="877.5" />
+        <di:waypoint x="779" y="935" />
+        <di:waypoint x="490.0" y="935" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_Flow_19" bpmnElement="Flow_19">
+        <di:waypoint x="475" y="950.0" />
+        <di:waypoint x="475" y="992.0" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

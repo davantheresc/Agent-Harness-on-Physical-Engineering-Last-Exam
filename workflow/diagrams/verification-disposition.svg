@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="950" height="862" viewBox="0 0 950 862" role="img" aria-labelledby="title desc">
+<title id="title">Verification and disposition</title><desc id="desc">Independent checks · one bounded repair · no release on missing evidence</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9.3" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#52708b"/></marker></defs>
+<rect width="950" height="862" rx="16" fill="#101d30"/>
+<g font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+<text x="22" y="33" font-size="19" font-weight="700" fill="#f4f8ff">Verification and disposition</text>
+<text x="928" y="31" text-anchor="end" font-size="12" fill="#b9cade">Independent checks · one bounded repair · no release on missing evidence</text>
+<rect x="19" y="52" width="304" height="793" rx="9" fill="#edf7ff"/>
+<rect x="23" y="56" width="296" height="29" rx="6" fill="#d5e9fa"/>
+<text x="171" y="75" text-anchor="middle" font-size="13" font-weight="700" fill="#25527b">Implementation</text>
+<rect x="323" y="52" width="304" height="793" rx="9" fill="#f1f8f6"/>
+<rect x="327" y="56" width="296" height="29" rx="6" fill="#d9ede6"/>
+<text x="475" y="75" text-anchor="middle" font-size="13" font-weight="700" fill="#21594b">Verification / harness</text>
+<rect x="627" y="52" width="304" height="793" rx="9" fill="#f5f2fd"/>
+<rect x="631" y="56" width="296" height="29" rx="6" fill="#e8ddfa"/>
+<text x="779" y="75" text-anchor="middle" font-size="13" font-weight="700" fill="#504077">Independent reviewer</text>
+<polyline points="496.0,382 670.0,382" fill="none" stroke="#52708b" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="553.8" y="356" width="40.4" height="17" rx="4" fill="#fff"/>
+<text x="574" y="368" text-anchor="middle" fill="#273f54" font-size="11.2" font-weight="650">Pass</text>
+<polyline points="475,403.0 475,462.0" fill="none" stroke="#52708b" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M 471,405.0 L 479,415.0" stroke="#52708b" stroke-width="1.8"/>
+<rect x="476.55" y="435" width="146.9" height="17" rx="4" fill="#fff"/>
+<text x="550" y="447" text-anchor="middle" fill="#273f54" font-size="11.2" font-weight="650">Fail / inconclusive</text>
+<polyline points="454.0,483 280.0,483" fill="none" stroke="#52708b" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="350.35" y="456" width="33.3" height="17" rx="4" fill="#fff"/>
+<text x="367" y="468" text-anchor="middle" fill="#273f54" font-size="11.2" font-weight="650">Yes</text>
+<polyline points="475,504.0 475,558.0" fill="none" stroke="#52708b" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M 471,506.0 L 479,516.0" stroke="#52708b" stroke-width="1.8"/>
+<rect x="486.9" y="538" width="26.2" height="17" rx="4" fill="#fff"/>
+<text x="500" y="550" text-anchor="middle" fill="#273f54" font-size="11.2" font-weight="650">No</text>
+<polyline points="779,504.0 779,548.5" fill="none" stroke="#52708b" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="788.35" y="528" width="33.3" height="17" rx="4" fill="#fff"/>
+<text x="805" y="540" text-anchor="middle" fill="#273f54" font-size="11.2" font-weight="650">Yes</text>
+<polyline points="758.0,483 660,483 660,573 490.0,573" fill="none" stroke="#52708b" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M 747.0,478 L 755.0,488" stroke="#52708b" stroke-width="1.8"/>
+<rect x="620.9" y="535" width="26.2" height="17" rx="4" fill="#fff"/>
+<text x="634" y="547" text-anchor="middle" fill="#273f54" font-size="11.2" font-weight="650">No</text>
+<polyline points="475,117.0 475,146.5" fill="none" stroke="#52708b" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="475,195.5 475,228.0" fill="none" stroke="#52708b" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="475,258.0 475,285.5" fill="none" stroke="#52708b" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="475,334.5 475,361.0" fill="none" stroke="#52708b" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="171,458.5 171,243 460.0,243" fill="none" stroke="#52708b" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="779,406.5 779,462.0" fill="none" stroke="#52708b" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="475,588.0 475,632.5" fill="none" stroke="#52708b" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="475,681.5 475,727.0" fill="none" stroke="#52708b" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="779,597.5 779,742 490.0,742" fill="none" stroke="#52708b" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="475,757.0 475,800.0" fill="none" stroke="#52708b" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="475" cy="102" r="15" fill="#fff" stroke="#21594b" stroke-width="1.65"/>
+<text x="500" y="106" font-size="11" fill="#21594b" font-weight="700">Start</text>
+<circle cx="475" cy="815" r="15" fill="#fff" stroke="#21594b" stroke-width="3.4"/>
+<text x="500" y="819" font-size="11" fill="#21594b" font-weight="700">End</text>
+<rect x="366.0" y="146.5" width="218" height="49" rx="9" fill="#fff" stroke="#21594b" stroke-width="1.45"/>
+<text x="475" y="168.7" text-anchor="middle" fill="#172f45" font-size="13" font-weight="650">Baseline checks and evidence</text>
+<text x="475" y="182.7" text-anchor="middle" fill="#172f45" font-size="13" font-weight="650">paths</text>
+<path d="M 475 228.0 L 490.0 243 L 475 258.0 L 460.0 243 Z" fill="#fff4d9" stroke="#935f1a" stroke-width="1.6"/>
+<path d="M 470 238 L 480 248 M 480 238 L 470 248" stroke="#935f1a" stroke-width="1.6"/>
+<rect x="366.0" y="285.5" width="218" height="49" rx="9" fill="#fff" stroke="#21594b" stroke-width="1.45"/>
+<text x="475" y="314.7" text-anchor="middle" fill="#172f45" font-size="13" font-weight="650">Run independent checks</text>
+<path d="M 475 361.0 L 496.0 382 L 475 403.0 L 454.0 382 Z" fill="#fff4d9" stroke="#935f1a" stroke-width="1.6"/>
+<path d="M 468 375 L 482 389 M 482 375 L 468 389" stroke="#935f1a" stroke-width="1.6"/>
+<rect x="397.6" y="407.0" width="154.79999999999998" height="16" rx="3" fill="#f1f8f6"/>
+<text x="475" y="419.0" text-anchor="middle" font-size="12" fill="#5d421c" font-weight="700">All hard checks pass?</text>
+<path d="M 475 462.0 L 496.0 483 L 475 504.0 L 454.0 483 Z" fill="#fff4d9" stroke="#935f1a" stroke-width="1.6"/>
+<path d="M 468 476 L 482 490 M 482 476 L 468 490" stroke="#935f1a" stroke-width="1.6"/>
+<rect x="384.0" y="508.0" width="182.0" height="16" rx="3" fill="#f1f8f6"/>
+<text x="475" y="520.0" text-anchor="middle" font-size="12" fill="#5d421c" font-weight="700">One repair still allowed?</text>
+<rect x="62.0" y="458.5" width="218" height="49" rx="9" fill="#fff" stroke="#25527b" stroke-width="1.45"/>
+<text x="171" y="487.7" text-anchor="middle" fill="#172f45" font-size="13" font-weight="650">Repair once and log change</text>
+<rect x="670.0" y="357.5" width="218" height="49" rx="9" fill="#fff" stroke="#504077" stroke-width="1.45"/>
+<text x="779" y="379.7" text-anchor="middle" fill="#172f45" font-size="13" font-weight="650">Review evidence and judgment</text>
+<text x="779" y="393.7" text-anchor="middle" fill="#172f45" font-size="13" font-weight="650">calls</text>
+<path d="M 779 462.0 L 800.0 483 L 779 504.0 L 758.0 483 Z" fill="#fff4d9" stroke="#935f1a" stroke-width="1.6"/>
+<path d="M 772 476 L 786 490 M 786 476 L 772 490" stroke="#935f1a" stroke-width="1.6"/>
+<rect x="705.0" y="508.0" width="148.0" height="16" rx="3" fill="#f5f2fd"/>
+<text x="779" y="520.0" text-anchor="middle" font-size="12" fill="#5d421c" font-weight="700">Evidence acceptable?</text>
+<path d="M 475 558.0 L 490.0 573 L 475 588.0 L 460.0 573 Z" fill="#fff4d9" stroke="#935f1a" stroke-width="1.6"/>
+<path d="M 470 568 L 480 578 M 480 568 L 470 578" stroke="#935f1a" stroke-width="1.6"/>
+<rect x="366.0" y="632.5" width="218" height="49" rx="9" fill="#fff" stroke="#21594b" stroke-width="1.45"/>
+<text x="475" y="661.7" text-anchor="middle" fill="#172f45" font-size="13" font-weight="650">Hold and document blockers</text>
+<rect x="670.0" y="548.5" width="218" height="49" rx="9" fill="#fff" stroke="#504077" stroke-width="1.45"/>
+<text x="779" y="570.7" text-anchor="middle" fill="#172f45" font-size="13" font-weight="650">Record results and recommend</text>
+<text x="779" y="584.7" text-anchor="middle" fill="#172f45" font-size="13" font-weight="650">release</text>
+<path d="M 475 727.0 L 490.0 742 L 475 757.0 L 460.0 742 Z" fill="#fff4d9" stroke="#935f1a" stroke-width="1.6"/>
+<path d="M 470 737 L 480 747 M 480 737 L 470 747" stroke="#935f1a" stroke-width="1.6"/>
+</g></svg>
